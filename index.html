@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de aprendizaje técnico</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  --fondo:#F6F6FB; --superficie:#FFFFFF; --texto:#1F1F2B; --texto2:#5A5A6E; --borde:#E2E2EC;
+  --marca:#150D5A; --acento:#6855FF; --acentoSuave:#EEECFF; --codigo:#F2F2F8;
+  --verde:#1E7B34; --verdeSuave:#E7F5EB; --ambar:#8A5300; --ambarSuave:#FFF3DD; --azulSuave:#E6F0FF; --azul:#1F4E99;
+  --rojo:#B42318; --rojoSuave:#FDECEA; --sobreAcento:#FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo:#111118; --superficie:#1B1B25; --texto:#ECECF3; --texto2:#B3B3C2; --borde:#33333F;
+    --marca:#C9C2FF; --acento:#A99BFF; --acentoSuave:#28243F; --codigo:#22222E;
+    --verde:#7CD69A; --verdeSuave:#1C3226; --ambar:#FFC56E; --ambarSuave:#3A2E17; --azulSuave:#1D2A40; --azul:#9CC0FF;
+    --rojo:#FF9C8F; --rojoSuave:#3A1F1C; --sobreAcento:#111118;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo:#111118; --superficie:#1B1B25; --texto:#ECECF3; --texto2:#B3B3C2; --borde:#33333F;
+  --marca:#C9C2FF; --acento:#A99BFF; --acentoSuave:#28243F; --codigo:#22222E;
+  --verde:#7CD69A; --verdeSuave:#1C3226; --ambar:#FFC56E; --ambarSuave:#3A2E17; --azulSuave:#1D2A40; --azul:#9CC0FF;
+  --rojo:#FF9C8F; --rojoSuave:#3A1F1C; --sobreAcento:#111118;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--fondo); color:var(--texto); font-family:"Segoe UI", system-ui, sans-serif; line-height:1.6; font-size:16px; }
+main { max-width:880px; margin:0 auto; padding:28px 16px 64px; overflow-wrap:anywhere; }
+pre, pre code, table { overflow-wrap:normal; }
+td { overflow-wrap:break-word; }
+th { white-space:nowrap; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 6px; color:var(--marca); letter-spacing:-0.01em; }
+h2 { font-size:1.35rem; margin:52px 0 6px; color:var(--marca); }
+h3 { font-size:1.1rem; margin:0; }
+h4 { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--texto2); margin:18px 0 6px; }
+p { margin:8px 0; }
+a { color:var(--acento); }
+.sub { color:var(--texto2); margin:0 0 16px; }
+.cifras { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin:22px 0; }
+.cifra { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:12px 14px; }
+.cifra b { display:block; font-size:1.5rem; color:var(--marca); line-height:1.2; }
+.cifra span { font-size:0.85rem; color:var(--texto2); }
+.avance { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; margin:12px 0 4px; }
+.barra { height:10px; background:var(--acentoSuave); border-radius:6px; overflow:hidden; margin-top:8px; }
+.barra i { display:block; height:100%; width:0; background:var(--acento); transition:width .3s; }
+.caja { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; margin:12px 0; }
+.reco { background:var(--acentoSuave); border-radius:12px; padding:14px 16px; margin:12px 0; }
+.aviso { background:var(--ambarSuave); border-radius:12px; padding:12px 14px; margin:12px 0; }
+ol.reglas { margin:6px 0; padding-left:22px; }
+ol.reglas li { margin:4px 0; }
+table { width:100%; border-collapse:collapse; background:var(--superficie); border:1px solid var(--borde); border-radius:12px; overflow:hidden; margin:8px 0; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--borde); vertical-align:top; font-size:0.92rem; }
+th { background:var(--acentoSuave); font-weight:600; }
+tr:last-child td { border-bottom:none; }
+td.num { text-align:right; white-space:nowrap; }
+.tabla { overflow-x:auto; }
+pre { background:var(--codigo); border:1px solid var(--borde); border-radius:8px; padding:10px 12px; overflow-x:auto; font-family:Consolas, "Courier New", monospace; font-size:0.85rem; line-height:1.45; margin:8px 0; white-space:pre; }
+code { font-family:Consolas, "Courier New", monospace; font-size:0.9em; }
+.fases-mapa { display:grid; gap:10px; margin:12px 0; }
+.fase-mapa { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:12px 14px; }
+.fase-cab { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.fnum { font-size:0.78rem; font-weight:700; color:var(--acento); text-transform:uppercase; letter-spacing:0.05em; }
+.fh { margin-left:auto; color:var(--texto2); font-size:0.88rem; }
+.fase-mapa p { color:var(--texto2); font-size:0.92rem; margin:4px 0 8px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { font-size:0.82rem; text-decoration:none; color:var(--texto); border:1px solid var(--borde); border-radius:999px; padding:3px 10px; background:var(--fondo); }
+.chip.ok { background:var(--verdeSuave); border-color:transparent; color:var(--verde); }
+.modulo { background:var(--superficie); border:1px solid var(--borde); border-radius:14px; padding:16px 18px; margin:14px 0; scroll-margin-top:16px; }
+.modulo.ok { border-color:var(--verde); }
+.modulo header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.titulo { display:flex; gap:10px; align-items:baseline; flex:1 1 260px; min-width:0; }
+.mid { font-weight:700; color:var(--acento); font-size:0.9rem; }
+.horas { color:var(--texto2); font-size:0.9rem; white-space:nowrap; }
+.hecho { order:3; display:inline-flex; gap:6px; align-items:center; font-size:0.85rem; color:var(--texto2); cursor:pointer; }
+.hecho input { width:18px; height:18px; accent-color:var(--verde); }
+.que { margin-top:12px; }
+.proyecto { background:var(--azulSuave); border-radius:10px; padding:10px 12px; margin:10px 0; font-size:0.95rem; }
+.proyecto strong { color:var(--azul); }
+.dos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+.dos > div { min-width:0; }
+.conceptos { margin:0; padding-left:20px; }
+.conceptos li { margin:2px 0; font-size:0.94rem; }
+.recursos { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.recursos li { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--borde); border-radius:10px; padding:9px 11px; }
+.tipo { flex:0 0 auto; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; border-radius:6px; padding:2px 7px; margin-top:2px; }
+.t-doc { background:var(--azulSuave); color:var(--azul); }
+.t-cur { background:var(--acentoSuave); color:var(--acento); }
+.t-vid { background:var(--ambarSuave); color:var(--ambar); }
+.rec { min-width:0; }
+.rec a { font-weight:600; text-decoration:none; }
+.rec a:hover { text-decoration:underline; }
+.meta { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-size:0.83rem; color:var(--texto2); margin-top:3px; }
+.pill { border-radius:999px; padding:1px 8px; font-size:0.75rem; font-weight:600; }
+.pill.es { background:var(--verdeSuave); color:var(--verde); }
+.pill.en { background:var(--codigo); color:var(--texto2); border:1px solid var(--borde); }
+.pill.sub { background:var(--ambarSuave); color:var(--ambar); }
+.nota { font-style:italic; }
+.senal { background:var(--verdeSuave); border-radius:10px; padding:9px 12px; margin:14px 0 0; font-size:0.95rem; }
+.guia { font-size:0.9rem; color:var(--texto2); }
+textarea { width:100%; min-height:140px; font:inherit; font-size:0.95rem; padding:10px; border:1px solid var(--borde); border-radius:10px; background:var(--superficie); color:var(--texto); }
+footer { margin-top:48px; font-size:0.85rem; color:var(--texto2); border-top:1px solid var(--borde); padding-top:14px; }
+@media (max-width:640px) {
+  h1 { font-size:1.6rem; }
+  .cifras { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .dos { grid-template-columns:minmax(0,1fr); gap:0; }
+  .modulo { padding:14px; }
+  .hecho { order:0; }
+}
+
+.modo { margin:10px 0 0; font-size:0.88rem; border-radius:8px; padding:6px 10px; background:var(--codigo); color:var(--texto2); }
+.modo.ok { background:var(--verdeSuave); color:var(--verde); }
+.modo.aviso { background:var(--ambarSuave); color:var(--ambar); }
+.modo.error { background:var(--rojoSuave); color:var(--rojo); }
+.cuando { order:4; font-size:0.82rem; color:var(--verde); }
+.cuando:empty { display:none; }
+.previo { background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:10px 14px; margin:8px 0; display:flex; gap:6px 12px; align-items:center; flex-wrap:wrap; }
+.previo.ok { border-color:var(--verde); }
+.previo .hecho { order:0; }
+form.registro { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; background:var(--superficie); border:1px solid var(--borde); border-radius:12px; padding:14px 16px; margin:12px 0; }
+form.registro label { font-size:0.85rem; font-weight:600; color:var(--texto2); margin-top:4px; }
+form.registro textarea { min-height:110px; }
+select { font:inherit; font-size:0.95rem; padding:7px 10px; border:1px solid var(--borde); border-radius:8px; background:var(--superficie); color:var(--texto); width:100%; min-width:0; }
+button { justify-self:start; font:inherit; font-size:0.95rem; padding:8px 16px; margin-top:6px; border:0; border-radius:8px; background:var(--acento); color:var(--sobreAcento); font-weight:600; cursor:pointer; }
+button:disabled { opacity:.6; cursor:wait; }
+h3.h-titulo { margin:22px 0 4px; }
+.historial { list-style:none; margin:8px 0; padding:0; display:grid; gap:8px; }
+.historial li { background:var(--superficie); border:1px solid var(--borde); border-radius:10px; padding:9px 12px; }
+.h-cab { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; font-size:0.86rem; }
+.h-fecha { color:var(--texto2); }
+.h-tipo { font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; border-radius:6px; padding:1px 7px; background:var(--acentoSuave); color:var(--acento); }
+.h-tipo.a-ruta_modulo_terminado { background:var(--verdeSuave); color:var(--verde); }
+.h-tipo.a-ruta_modulo_reabierto { background:var(--ambarSuave); color:var(--ambar); }
+.h-caso { text-decoration:none; font-weight:600; }
+.h-texto { margin:6px 0 0; white-space:pre-wrap; }
+
+@media print { .hecho, .avance, .modo, form.registro, #exportar, .previo { display:none; } .modulo { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Ruta de aprendizaje técnico</h1>
+<p class="sub">De lo más básico a lo que se usa hoy para construir sistemas: terminal, redes y puertos, web, Python, bases de datos, Power Platform, Power BI, Linux, SSH, Docker, Azure, identidad, seguridad, pruebas y minería de procesos. Cada recurso se abrió y comprobó el 14 de diciembre de 2026; todos son gratuitos.</p>
+
+<div class="cifras">
+  <div class="cifra"><b>21</b><span>módulos en 7 fases</span></div>
+  <div class="cifra"><b>257 h</b><span>en total, a tu ritmo</span></div>
+  <div class="cifra"><b>71</b><span>recursos verificados</span></div>
+  <div class="cifra"><b>46</b><span>en español</span></div>
+</div>
+
+<div class="avance" aria-live="polite">
+  <strong id="avance-texto">Avance: 0 de 21 módulos</strong>
+  <div class="barra"><i id="avance-barra"></i></div>
+  <p class="modo" id="modo" role="status">Cargando tu avance…</p>
+</div>
+
+<h2>Por dónde empezar</h2>
+<div class="reco">
+<p><strong>Recomendación: empieza por la ruta mínima de seis semanas y después recorre las fases en orden desde el módulo M0.</strong> La ruta mínima cubre lo indispensable para trabajar con servidores y con la nube: redes, llaves SSH, Linux, Docker, Azure, identidad y seguridad. Lo que aprendes con un caso real en la mano se queda; después, las fases rellenan los cimientos que te saltaste.</p>
+</div>
+<div class="tabla"><table>
+<thead><tr><th>Cuándo</th><th>Módulo</th><th>Tema</th><th>Qué estudiar</th><th>Horas</th></tr></thead>
+<tbody><tr><td>Semana 1</td><td><a href="#M3">M3</a></td><td>Redes y puertos</td><td>Las tres lecturas de MDN: protocolo HTTP, códigos de estado y nombre de dominio</td><td class="num">2 h</td></tr><tr><td>Semana 1</td><td><a href="#M12">M12</a></td><td>SSH y llaves: genera tu primera llave</td><td>Claves SSH desde Windows (Microsoft Learn)</td><td class="num">1 h</td></tr><tr><td>Semana 2</td><td><a href="#M11">M11</a></td><td>Linux básico</td><td>Primeras unidades de LFS101: sistema de archivos, terminal, usuarios y permisos</td><td class="num">4 h</td></tr><tr><td>Semana 3</td><td><a href="#M13">M13</a></td><td>Docker</td><td>Aplicación web en contenedor (Microsoft Learn) y el video de TechWorld with Nana</td><td class="num">4 h</td></tr><tr><td>Semanas 4 y 5</td><td><a href="#M14">M14</a></td><td>Azure</td><td>Las tres rutas de AZ-900, identidades administradas y Container Apps</td><td class="num">8 h</td></tr><tr><td>Semana 6</td><td><a href="#M15">M15</a></td><td>Identidad</td><td>Video de Nate Barbettini e introducción a la plataforma de identidad</td><td class="num">2 h</td></tr><tr><td>Semana 6</td><td><a href="#M16">M16</a></td><td>Seguridad</td><td>OWASP Top 10, edición 2025</td><td class="num">2 h</td></tr><tr><td colspan="4"><strong>Total de la ruta mínima</strong></td><td class="num"><strong>23 h</strong></td></tr></tbody>
+</table></div>
+<p class="sub">A unas 4 horas por semana. La ruta completa son 257 horas: cerca de un año a 5 horas por semana, u ocho meses a 8 horas por semana.</p>
+
+<h2>Cómo estudiar</h2>
+<div class="caja">
+<ol class="reglas">
+<li><strong>Un módulo a la vez.</strong> Lee «qué es», ve un recurso y haz el ejercicio antes de pasar al siguiente.</li>
+<li><strong>Primero en español.</strong> Cada módulo trae al menos un recurso en español cuando existe; los videos en inglés tienen subtítulos automáticos en YouTube.</li>
+<li><strong>Practica con casos reales.</strong> Cada ejercicio usa material público y dice si sólo lee o si crea algo.</li>
+<li><strong>Antes de ejecutar, las cinco preguntas:</strong> ¿qué hace exactamente?, ¿dónde lo hace?, ¿sólo lee o también cambia?, ¿se puede deshacer?, ¿qué espero ver y qué hago si veo otra cosa?.</li>
+<li><strong>Usa la IA como tutor, no como atajo.</strong> Pídele: «explícame este concepto como si no supiera nada, con un ejemplo de mi proyecto, y luego hazme tres preguntas sin darme la respuesta».</li>
+<li><strong>Anota tus dudas</strong> en el registro del final; cada duda es el tema de la siguiente sesión.</li>
+</ol>
+</div>
+<p>Antes de empezar, un curso corto sobre trabajar con IA de forma responsable:</p>
+<ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://academy.claude.com/" target="_blank" rel="noopener">AI Fluency: Framework and foundations (Claude Academy, Anthropic)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">14 lecciones, unas 4 h</span><span class="nota">Cómo trabajar con una IA de forma responsable</span></div></div></li></ul>
+<div class="previo" id="IA"><label class="hecho"><input type="checkbox" data-mod="IA" data-previo="1" data-horas="4"><span>Terminé el curso</span></label><span class="cuando" data-cuando="IA"></span></div>
+
+<h2>Mapa de la ruta</h2>
+<div class="fases-mapa"><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 1</span><strong>Cimientos</strong><span class="fh">22 h</span></div><p>Cómo trabaja la computadora, cómo se le habla y cómo se guarda el historial del código.</p><div class="chips"><a class="chip" href="#M0" data-chip="M0">M0 · Cómo funciona una computadora</a><a class="chip" href="#M1" data-chip="M1">M1 · La terminal: PowerShell y Bash</a><a class="chip" href="#M2" data-chip="M2">M2 · Git y GitHub</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 2</span><strong>Redes y web</strong><span class="fh">40 h</span></div><p>Cómo viaja la información entre computadoras y cómo se construye una página.</p><div class="chips"><a class="chip" href="#M3" data-chip="M3">M3 · Redes: direcciones, puertos, DNS y HTTP</a><a class="chip" href="#M4" data-chip="M4">M4 · La web: HTML, CSS y JavaScript</a><a class="chip" href="#M5" data-chip="M5">M5 · Interfaces de programación (API), JSON y CORS</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 3</span><strong>Programación y datos</strong><span class="fh">55 h</span></div><p>Leer y escribir código, consultar bases de datos y analizar tablas.</p><div class="chips"><a class="chip" href="#M6" data-chip="M6">M6 · Python</a><a class="chip" href="#M7" data-chip="M7">M7 · Bases de datos y SQL</a><a class="chip" href="#M8" data-chip="M8">M8 · Análisis de datos con pandas</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 4</span><strong>Plataforma de Microsoft</strong><span class="fh">40 h</span></div><p>Power Apps, Power Automate y Power BI, con lo que hay debajo de cada uno.</p><div class="chips"><a class="chip" href="#M9" data-chip="M9">M9 · Power Apps y Power Automate</a><a class="chip" href="#M10" data-chip="M10">M10 · Power BI y DAX</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 5</span><strong>Servidores y contenedores</strong><span class="fh">28 h</span></div><p>Linux, acceso remoto seguro y empaquetar aplicaciones.</p><div class="chips"><a class="chip" href="#M11" data-chip="M11">M11 · Linux básico</a><a class="chip" href="#M12" data-chip="M12">M12 · SSH y llaves</a><a class="chip" href="#M13" data-chip="M13">M13 · Docker y Docker Compose</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 6</span><strong>Nube, identidad y seguridad</strong><span class="fh">40 h</span></div><p>Azure, inicio de sesión con Microsoft y cómo no dejar puertas abiertas.</p><div class="chips"><a class="chip" href="#M14" data-chip="M14">M14 · Azure: fundamentos y los servicios que usaremos</a><a class="chip" href="#M15" data-chip="M15">M15 · Identidad: Entra ID, OAuth 2.0, OpenID Connect y MSAL</a><a class="chip" href="#M16" data-chip="M16">M16 · Seguridad de aplicaciones</a></div></div><div class="fase-mapa"><div class="fase-cab"><span class="fnum">Fase 7</span><strong>Ingeniería y operación</strong><span class="fh">32 h</span></div><p>Publicar con pruebas automáticas, probar, medir el proceso y organizar el trabajo.</p><div class="chips"><a class="chip" href="#M17" data-chip="M17">M17 · Ambientes y publicación automática</a><a class="chip" href="#M18" data-chip="M18">M18 · Pruebas automáticas</a><a class="chip" href="#M19" data-chip="M19">M19 · Registro de eventos y minería de procesos</a><a class="chip" href="#M20" data-chip="M20">M20 · Organizar el trabajo: producto y backlog</a></div></div></div>
+
+<section class="fase" id="fase1"><h2>Fase 1. Cimientos</h2><p class="sub">Cómo trabaja la computadora, cómo se le habla y cómo se guarda el historial del código.</p>
+<article class="modulo" id="M0">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M0" data-horas="6"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M0</span><h3>Cómo funciona una computadora</h3></div>
+    <span class="horas">6 h</span>
+    <span class="cuando" data-cuando="M0"></span>
+  </header>
+  <p class="que">Una computadora guarda datos en el disco (permanente) y trabaja con ellos en la memoria (rápida y temporal). Cada programa abierto es un proceso que ocupa memoria y procesador. Cuando la memoria se llena, Windows usa el disco como memoria de reserva y todo se vuelve lento.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Procesador, núcleos y memoria</li><li>Disco y archivo</li><li>Proceso y programa</li><li>Memoria virtual y paginación</li><li>Variables de entorno</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre el Administrador de tareas (Ctrl + Mayús + Esc), pestaña Rendimiento, y anota cuánta memoria tienes libre. Luego, en PowerShell, ejecuta la orden de abajo: sólo lee, lista los procesos de Python con su memoria en bytes.</p><pre><code>Get-Process python -ErrorAction SilentlyContinue | Select-Object Id, CPU, WorkingSet64</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50x de Harvard: Introducción a las Ciencias de la Computación (empieza por la semana 0)</a><div class="meta"><span class="pill es">Español</span><span class="dur">11 semanas; las clases de 2026 están dobladas al español</span><span class="nota">Gratis; el certificado verificado es de pago</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas por qué un equipo con poca memoria libre se vuelve lento y qué proceso revisarías primero.</p>
+  
+</article>
+<article class="modulo" id="M1">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M1" data-horas="8"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M1</span><h3>La terminal: PowerShell y Bash</h3></div>
+    <span class="horas">8 h</span>
+    <span class="cuando" data-cuando="M1"></span>
+  </header>
+  <p class="que">La terminal es una ventana donde escribes órdenes en texto. En Windows hay dos que usamos: PowerShell (de Microsoft) y Git Bash (imita la terminal de Linux). Cada una tiene su propia forma de escribir rutas y variables.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Programa, orden, opciones y argumento</li><li>Carpeta actual y rutas relativas</li><li>Variables de entorno y PATH</li><li>Redirigir la salida a un archivo</li><li>Código de salida: 0 es éxito</li></ul></div>
+    <div><h4>Ejercicio</h4><p>En PowerShell, averigua dónde está instalado Python y qué carpeta es la actual. Las dos órdenes sólo leen.</p><pre><code>where.exe python
+Get-Location</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/powershell/scripting/learn/ps101/01-getting-started" target="_blank" rel="noopener">PowerShell 101: Introducción a PowerShell (Microsoft)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Serie de lecturas</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://missing.csail.mit.edu/" target="_blank" rel="noopener">The Missing Semester of Your CS Education (MIT), edición 2026</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">9 clases</span><span class="nota">Terminal, entorno, Git y trabajo con agentes de IA</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=MSgoeuMqUmU" target="_blank" rel="noopener">Lecture 1: Course Overview + Introduction to the Shell (Missing Semester)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">1 h 15 min (enero de 2026)</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Distingues en cualquier comando la orden, las opciones y el argumento, y sabes en qué carpeta se ejecutará.</p>
+  
+</article>
+<article class="modulo" id="M2">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M2" data-horas="8"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M2</span><h3>Git y GitHub</h3></div>
+    <span class="horas">8 h</span>
+    <span class="cuando" data-cuando="M2"></span>
+  </header>
+  <p class="que">Git guarda el historial de cambios de una carpeta de código: cada «commit» es una foto con fecha, autor y mensaje. GitHub es un sitio que guarda ese historial en la nube y además puede publicar páginas (GitHub Pages) y correr pruebas automáticas.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Repositorio, commit, rama y etiqueta</li><li>Estado: modificado, preparado y guardado</li><li>Remoto, subir (push) y bajar (pull)</li><li>Repositorio público contra privado</li><li>Nunca subir contraseñas ni archivos .env</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre una terminal en la carpeta de cualquier repositorio de Git (uno tuyo o uno público que clones) y mira los últimos cinco cambios y si hay algo sin guardar. Las dos órdenes sólo leen.</p><pre><code>cd &quot;&lt;carpeta de tu repositorio&gt;&quot;
+git log --oneline -5
+git status</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/intro-to-git/" target="_blank" rel="noopener">Introducción a Git (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">86 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/introduction-to-github/" target="_blank" rel="noopener">Introducción a GitHub (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">105 min · principiante</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">Pro Git, segunda edición (libro completo)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Libro de consulta</span><span class="nota">Leer los capítulos 1 y 2</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Lees el historial de un repositorio y explicas qué cambió entre dos versiones.</p>
+  
+</article></section><section class="fase" id="fase2"><h2>Fase 2. Redes y web</h2><p class="sub">Cómo viaja la información entre computadoras y cómo se construye una página.</p>
+<article class="modulo" id="M3">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M3" data-horas="12"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M3</span><h3>Redes: direcciones, puertos, DNS y HTTP</h3></div>
+    <span class="horas">12 h</span>
+    <span class="cuando" data-cuando="M3"></span>
+  </header>
+  <p class="que">Cada computadora en una red tiene una dirección (dirección IP, del protocolo de internet). Un puerto es como el número de departamento dentro de esa dirección: la misma computadora atiende varios servicios, cada uno en su puerto. El DNS (sistema de nombres de dominio) traduce nombres como github.io a direcciones. HTTP (protocolo de transferencia de hipertexto) es el idioma con el que el navegador pide páginas, y HTTPS es la versión cifrada.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Dirección IP pública y privada</li><li>localhost (127.0.0.1) contra 0.0.0.0</li><li>Puerto y servicio; puertos comunes 22, 80, 443, 5432 y 1433</li><li>DNS: nombre a dirección</li><li>HTTP: método, ruta, encabezados y códigos 200, 301, 401, 403, 404 y 500</li><li>HTTPS y certificados</li><li>Cortafuegos (firewall)</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Averigua la dirección de github.com y qué código responde su página principal. Las dos órdenes sólo leen.</p><pre><code>nslookup github.com
+curl.exe -I https://github.com/</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview" target="_blank" rel="noopener">Generalidades del protocolo HTTP (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status" target="_blank" rel="noopener">Códigos de estado de respuesta HTTP (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Referencia</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name" target="_blank" rel="noopener">¿Qué es un nombre de dominio? (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://www.netacad.com/courses/networking-basics" target="_blank" rel="noopener">Networking Basics (Cisco Networking Academy)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Duración no confirmada</span><span class="nota">Gratis con cuenta; el idioma no se pudo confirmar</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/" target="_blank" rel="noopener">Professor Messer, CompTIA Network+ N10-009 (temas 1.x: modelo OSI, direcciones y puertos)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Videos de 10 a 15 min</span><span class="nota">Videos gratis; notas y exámenes de práctica son de pago</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas quién puede llegar a una dirección y puerto, y qué significa cada código de respuesta común.</p>
+  
+</article>
+<article class="modulo" id="M4">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M4" data-horas="20"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M4</span><h3>La web: HTML, CSS y JavaScript</h3></div>
+    <span class="horas">20 h</span>
+    <span class="cuando" data-cuando="M4"></span>
+  </header>
+  <p class="que">Una página web tiene tres capas: HTML es el contenido y su estructura, CSS es la apariencia y JavaScript es el comportamiento (lo que pasa al hacer clic). El navegador descarga los tres y los combina.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Etiquetas y atributos de HTML</li><li>Selectores, cajas y diseño adaptable en CSS</li><li>Variables, funciones y eventos en JavaScript</li><li>El DOM: la página como árbol</li><li>Herramientas del navegador: Elementos, Consola y Red</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre cualquier página pública (esta misma sirve), pulsa F12 y revisa las pestañas Consola y Red al recargar. Sólo observas; no cambias nada en el servidor.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Learn_web_development" target="_blank" rel="noopener">Aprende desarrollo web (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">A tu ritmo</span><span class="nota">Empieza por HTML, CSS y JavaScript básicos</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://www.freecodecamp.org/learn/responsive-web-design-v9" target="_blank" rel="noopener">Responsive Web Design (freeCodeCamp)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Sólo las primeras secciones</span><span class="nota">Interactivo; la certificación completa es mucho más larga de lo que necesitas</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Encuentras en la pestaña Red qué archivos descarga una página y en la Consola si tiene errores.</p>
+  
+</article>
+<article class="modulo" id="M5">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M5" data-horas="8"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M5</span><h3>Interfaces de programación (API), JSON y CORS</h3></div>
+    <span class="horas">8 h</span>
+    <span class="cuando" data-cuando="M5"></span>
+  </header>
+  <p class="que">Una API (interfaz de programación de aplicaciones) es una puerta para que un programa le pida datos a otro. Casi siempre los datos viajan en JSON (notación de objetos de JavaScript), un texto con llaves y corchetes. CORS (intercambio de recursos entre orígenes) es la regla del navegador que decide si una página de un sitio puede llamar a una API de otro.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Petición y respuesta</li><li>Métodos GET, POST, PUT y DELETE</li><li>JSON: objeto, arreglo, texto, número y valor nulo</li><li>Autorización con token en el encabezado</li><li>Origen y CORS</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre en el navegador https://api.github.com/users/octocat: es la respuesta JSON de una API pública. Distingue un objeto de un arreglo y di de qué tipo es cada campo. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/JSON" target="_blank" rel="noopener">Trabajar con JSON (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta con ejercicios</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://developer.mozilla.org/es/docs/Web/HTTP/Guides/CORS" target="_blank" rel="noopener">Intercambio de recursos de origen cruzado, CORS (MDN)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura media</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Lees una respuesta JSON y dices qué campos trae y de qué tipo es cada uno.</p>
+  
+</article></section><section class="fase" id="fase3"><h2>Fase 3. Programación y datos</h2><p class="sub">Leer y escribir código, consultar bases de datos y analizar tablas.</p>
+<article class="modulo" id="M6">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M6" data-horas="25"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M6</span><h3>Python</h3></div>
+    <span class="horas">25 h</span>
+    <span class="cuando" data-cuando="M6"></span>
+  </header>
+  <p class="que">Python es uno de los lenguajes más usados para automatizar tareas y analizar datos. Se lee casi como inglés: variables, condiciones (si pasa esto, haz aquello), ciclos (repite para cada elemento) y funciones (un bloque con nombre que se reutiliza).</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Tipos: texto, número, lista y diccionario</li><li>Condiciones, ciclos y funciones</li><li>Leer y escribir archivos</li><li>Módulos, paquetes y pip</li><li>Entornos virtuales</li><li>Leer un mensaje de error de abajo hacia arriba</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Toma un script corto de un tutorial y escribe con tus palabras qué hace cada bloque. Después ejecútalo y compara lo que pasó con lo que predijiste.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/get-started-with-python-fundamentals/" target="_blank" rel="noopener">Primeros pasos con la programación en Python, parte 1: fundamentos (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">192 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/get-started-with-python-programs/" target="_blank" rel="noopener">Primeros pasos con la programación en Python, parte 2: creación de programas (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">210 min · principiante</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.python.org/es/3/tutorial/" target="_blank" rel="noopener">El tutorial de Python (traducción oficial)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Consulta</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://cs50.harvard.edu/python/" target="_blank" rel="noopener">CS50&#x27;s Introduction to Programming with Python (Harvard)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">10 semanas</span><span class="nota">Gratis; el certificado verificado es de pago</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Predices qué hace un script corto antes de correrlo y explicas un error a partir de su última línea.</p>
+  
+</article>
+<article class="modulo" id="M7">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M7" data-horas="20"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M7</span><h3>Bases de datos y SQL</h3></div>
+    <span class="horas">20 h</span>
+    <span class="cuando" data-cuando="M7"></span>
+  </header>
+  <p class="que">Una base de datos guarda tablas relacionadas entre sí. SQL (lenguaje de consulta estructurado) es el idioma para pedirle datos (SELECT) o cambiarlos (INSERT, UPDATE, DELETE). Una llave identifica cada renglón sin repetirse; una transacción agrupa cambios que se aplican todos o ninguno.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Tabla, columna, renglón y tipo de dato</li><li>Llave primaria y llave foránea</li><li>SELECT con WHERE, JOIN y GROUP BY</li><li>Restricciones (CHECK) que impiden datos malos</li><li>Transacciones y respaldos</li><li>Base de prueba contra base de producción</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Con SQLite (viene incluido en Python) o en un sitio de práctica en el navegador, crea una tabla con dos restricciones CHECK (por ejemplo, que un monto no sea negativo) e intenta insertar un renglón que rompa cada una. Explica qué dato impide cada restricción. Sólo creas datos de práctica.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/get-started-querying-with-transact-sql/" target="_blank" rel="noopener">Consulta y modificación de datos con Transact-SQL (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">345 min · principiante</span><span class="nota">El dialecto de Azure SQL</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://sqlbolt.com/" target="_blank" rel="noopener">SQLBolt: lecciones interactivas de SQL</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lecciones cortas</span><span class="nota">Se practica en el navegador</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/build-query-azure-database-postgresql/" target="_blank" rel="noopener">Compilación y consulta con Azure Database for PostgreSQL (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">89 min · intermedio</span><span class="nota">Después de lo básico</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">Tutorial oficial de PostgreSQL</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Consulta</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Predices el resultado de una consulta y sabes por qué un UPDATE sin WHERE es peligroso.</p>
+  
+</article>
+<article class="modulo" id="M8">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M8" data-horas="10"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M8</span><h3>Análisis de datos con pandas</h3></div>
+    <span class="horas">10 h</span>
+    <span class="cuando" data-cuando="M8"></span>
+  </header>
+  <p class="que">pandas es una biblioteca de Python para trabajar tablas como en Excel, pero con código que se puede repetir: leer un archivo, filtrar, agrupar y sumar.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>DataFrame y columna</li><li>Leer Excel y CSV</li><li>Filtrar, agrupar y sumar</li><li>Valores vacíos</li><li>Unir dos tablas</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Con un CSV de datos abiertos (por ejemplo, del portal de datos de tu ciudad o de tu país), cuenta con pandas cuántos renglones hay por categoría y compáralo con una tabla dinámica de Excel.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://pandas.pydata.org/docs/user_guide/10min.html" target="_blank" rel="noopener">10 minutes to pandas (documentación oficial)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://www.kaggle.com/learn/pandas" target="_blank" rel="noopener">Pandas (Kaggle Learn)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Duración no confirmada</span><span class="nota">Gratis; requiere cuenta</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Reproduces con pandas una tabla dinámica que antes hacías en Excel.</p>
+  
+</article></section><section class="fase" id="fase4"><h2>Fase 4. Plataforma de Microsoft</h2><p class="sub">Power Apps, Power Automate y Power BI, con lo que hay debajo de cada uno.</p>
+<article class="modulo" id="M9">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M9" data-horas="20"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M9</span><h3>Power Apps y Power Automate</h3></div>
+    <span class="horas">20 h</span>
+    <span class="cuando" data-cuando="M9"></span>
+  </header>
+  <p class="que">Power Apps arma aplicaciones con pantallas y fórmulas parecidas a las de Excel; Power Automate arma flujos que reaccionan a un evento (llega un correo, alguien pulsa un botón) y hacen pasos en orden. Las dos se conectan a SharePoint, Excel y otros servicios con conectores.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Pantallas, controles y fórmulas Power Fx</li><li>Delegación y el límite de renglones</li><li>Desencadenador, acciones y condiciones</li><li>Conectores estándar y premium</li><li>Historial de ejecuciones y manejo de errores</li><li>Ambientes y soluciones</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre el historial de ejecuciones de un flujo de Power Automate al que tengas acceso (o crea uno de prueba que se dispare con un botón) y localiza una ejecución: qué la disparó y cuánto tardó.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/pl-900-power-platform-fundamentals/" target="_blank" rel="noopener">Explore los aspectos básicos de Microsoft Power Platform, ruta de PL-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">318 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/build-canvas-app/" target="_blank" rel="noopener">Crear una aplicación de lienzo (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">102 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/get-started-flows/" target="_blank" rel="noopener">Introducción a Power Automate (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">62 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/build-microsoft-power-automate-flow/" target="_blank" rel="noopener">Crear un flujo de Microsoft Power Automate (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">71 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/create-manage-canvas-apps-power-apps/" target="_blank" rel="noopener">Crear y administrar aplicaciones de lienzo con Power Apps (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">374 min · intermedio</span><span class="nota">Después de lo básico</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=pp6wBvy9Wgs" target="_blank" rel="noopener">Reza Dorrani: Get started with Power Apps</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">35 min (2023)</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas por qué una búsqueda en Power Apps devuelve menos renglones de los que hay (delegación).</p>
+  
+</article>
+<article class="modulo" id="M10">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M10" data-horas="20"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M10</span><h3>Power BI y DAX</h3></div>
+    <span class="horas">20 h</span>
+    <span class="cuando" data-cuando="M10"></span>
+  </header>
+  <p class="que">Power BI convierte tablas en tableros. Tiene un modelo (tablas y relaciones), medidas escritas en DAX (expresiones de análisis de datos) y páginas con gráficos. El contexto de filtro es la idea central: la misma medida da distinto resultado según lo que esté filtrado.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Modelo estrella: hechos y dimensiones</li><li>Relaciones y su dirección</li><li>Columna calculada contra medida</li><li>Contexto de filtro y CALCULATE</li><li>Power Query para preparar datos</li><li>Publicar y actualizar desde SharePoint</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre uno de los archivos de ejemplo de Power BI que publica Microsoft, elige una medida y explica en una frase qué calcula y qué filtros la afectan. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/prepare-visualize-data-power-bi/" target="_blank" rel="noopener">Preparar y visualizar datos con Microsoft Power BI (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">491 min · principiante</span><span class="nota">Mejor punto de entrada</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/model-data-power-bi/" target="_blank" rel="noopener">Modelar datos con Power BI (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">350 min · intermedio</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/dax-power-bi/" target="_blank" rel="noopener">Uso de DAX en los modelos semánticos (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">203 min · intermedio</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.sqlbi.com/p/introducing-dax-video-course/" target="_blank" rel="noopener">Introducing DAX, curso en video (SQLBI)</a><div class="meta"><span class="pill sub">Inglés con subtítulos en español</span><span class="dur">84 min, 14 lecciones</span><span class="nota">Gratis con cuenta; los subtítulos son traducción automática</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=OmW9YvxSl1E" target="_blank" rel="noopener">Guy in a Cube: Power BI Tutorial for Beginners</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">31 min (julio de 2026)</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Predices cómo cambia una medida al aplicar un segmentador.</p>
+  
+</article></section><section class="fase" id="fase5"><h2>Fase 5. Servidores y contenedores</h2><p class="sub">Linux, acceso remoto seguro y empaquetar aplicaciones.</p>
+<article class="modulo" id="M11">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M11" data-horas="12"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M11</span><h3>Linux básico</h3></div>
+    <span class="horas">12 h</span>
+    <span class="cuando" data-cuando="M11"></span>
+  </header>
+  <p class="que">Linux es el sistema operativo de la mayoría de los servidores y de los contenedores. Se maneja por terminal: moverse entre carpetas, ver archivos, permisos (quién puede leer, escribir o ejecutar) y servicios que corren en segundo plano.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Estructura de carpetas: /, /home, /etc y /var</li><li>ls, cd, cat, less y nano</li><li>Usuarios, sudo y permisos</li><li>Instalar paquetes con apt</li><li>Procesos y servicios</li><li>Registros del sistema</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Haz las primeras lecciones de un tutorial interactivo en el navegador, sin instalar nada. Si tienes acceso a un servidor Linux, conéctate y ejecuta sólo órdenes de lectura (ls, pwd, df -h).</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://training.linuxfoundation.org/training/introduction-to-linux/" target="_blank" rel="noopener">Introduction to Linux, LFS101 (Linux Foundation)</a><div class="meta"><span class="pill es">Español</span><span class="dur">60 h de material; basta con las primeras unidades</span><span class="nota">Gratis; la página indica versión en español («Introducción a Linux»)</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Te mueves por un servidor Linux y lees un archivo de registro sin ayuda.</p>
+  
+</article>
+<article class="modulo" id="M12">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M12" data-horas="4"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M12</span><h3>SSH y llaves</h3></div>
+    <span class="horas">4 h</span>
+    <span class="cuando" data-cuando="M12"></span>
+  </header>
+  <p class="que">SSH (intérprete de órdenes seguro) es la forma cifrada de entrar a la terminal de otra computadora. En lugar de contraseña se usa un par de llaves: la privada se queda en tu equipo y nunca se comparte; la pública se entrega al servidor para que te reconozca.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Cifrado con llave pública y privada</li><li>Generar llaves ed25519 con frase de contraseña</li><li>El archivo .pub es lo único que se comparte</li><li>Huella del servidor (known_hosts)</li><li>Puerto 22 y quién puede llegar a él</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Genera tu par de llaves con frase de contraseña. Esta orden sí crea archivos nuevos en tu carpeta .ssh, pero no cambia nada más; si ya tienes una llave con ese nombre, te pregunta antes de sobrescribirla. Cuando te pidan tu llave, comparte sólo el archivo terminado en .pub.</p><pre><code>ssh-keygen -t ed25519 -C &quot;mi-equipo&quot;</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/azure/virtual-machines/linux/ssh-from-windows" target="_blank" rel="noopener">Uso de claves SSH para conectarse a máquinas virtuales Linux, desde Windows (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span><span class="nota">La que corresponde a tu equipo</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/azure/virtual-machines/linux/mac-create-ssh-keys" target="_blank" rel="noopener">Creación y uso de un par de claves SSH para máquinas virtuales Linux en Azure (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.github.com/es/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent" target="_blank" rel="noopener">Generación de una nueva clave SSH (GitHub)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas qué archivo se comparte, cuál nunca, y qué pasa si pierdes la llave privada.</p>
+  
+</article>
+<article class="modulo" id="M13">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M13" data-horas="12"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M13</span><h3>Docker y Docker Compose</h3></div>
+    <span class="horas">12 h</span>
+    <span class="cuando" data-cuando="M13"></span>
+  </header>
+  <p class="que">Docker empaqueta una aplicación con todo lo que necesita en una imagen; un contenedor es esa imagen encendida. Docker Compose describe en un archivo varios contenedores que trabajan juntos, por ejemplo una API y su base de datos.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Imagen, contenedor y registro</li><li>Dockerfile: FROM, RUN, COPY, EXPOSE y CMD</li><li>Publicar puertos: -p 8080:8080</li><li>Variables de entorno y secretos fuera de la imagen</li><li>Volúmenes para que los datos no se pierdan</li><li>Compose: servicios, redes y volúmenes</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Toma el Dockerfile de un proyecto de ejemplo (el del tutorial de Docker sirve) y explica línea por línea qué hace cada instrucción. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/intro-to-containers/" target="_blank" rel="noopener">Compilación de una aplicación web en contenedor con Docker (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">57 min · principiante</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=3c-iBn73dDE" target="_blank" rel="noopener">TechWorld with Nana: Docker Tutorial for Beginners</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">2 h 46 min (2020)</span><span class="nota">Conceptos vigentes; la interfaz puede verse distinta</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.docker.com/learn/paths/get-started-with-docker-containers/" target="_blank" rel="noopener">Get started with Docker containers (Docker)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Ruta guiada</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.docker.com/compose/gettingstarted/" target="_blank" rel="noopener">Docker Compose: inicio rápido (Docker)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lectura con práctica</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Predices qué pasa con un contenedor cuando cambia su imagen y por qué un dato guardado dentro del contenedor se pierde.</p>
+  
+</article></section><section class="fase" id="fase6"><h2>Fase 6. Nube, identidad y seguridad</h2><p class="sub">Azure, inicio de sesión con Microsoft y cómo no dejar puertas abiertas.</p>
+<article class="modulo" id="M14">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M14" data-horas="20"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M14</span><h3>Azure: fundamentos y los servicios que usaremos</h3></div>
+    <span class="horas">20 h</span>
+    <span class="cuando" data-cuando="M14"></span>
+  </header>
+  <p class="que">Azure es la nube de Microsoft. Todo vive en una jerarquía: el inquilino (la organización), las suscripciones (donde se cobra), los grupos de recursos (carpetas de recursos) y los recursos (máquinas virtuales, bases, registros). Los permisos se dan por roles y la región define dónde están físicamente los datos.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Inquilino, suscripción, grupo de recursos y recurso</li><li>Región y costo</li><li>Control de acceso basado en roles: Propietario, Colaborador y Lector</li><li>Máquina virtual contra Container Apps</li><li>Container Registry y Key Vault</li><li>Identidad administrada: la aplicación entra sin contraseña</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Con la sesión de Azure iniciada, lista tus suscripciones. La orden sólo lee.</p><pre><code>az account list --output table</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">Descripción de los conceptos de la nube, ruta 1 de AZ-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">56 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/azure-fundamentals-describe-azure-architecture-services/" target="_blank" rel="noopener">Descripción de la arquitectura y los servicios de Azure, ruta 2 de AZ-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">168 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/describe-azure-management-governance/" target="_blank" rel="noopener">Descripción de la administración y la gobernanza de Azure, ruta 3 de AZ-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">81 min · principiante</span></div></div></li><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=ukzA54oxToc" target="_blank" rel="noopener">John Savill: AZ-900 Azure Fundamentals Study Cram, edición 2027</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">2 h 22 min (30 de noviembre de 2026)</span><span class="nota">La edición de 2022 está retirada; usar ésta</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/entra/identity/managed-identities-azure-resources/overview" target="_blank" rel="noopener">Identidades administradas de recursos de Azure (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/deploy-containers-azure-container-apps/" target="_blank" rel="noopener">Implementación de contenedores en Azure Container Apps (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">72 min · intermedio</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/deploy-use-azure-container-registry/" target="_blank" rel="noopener">Implementación y uso de Azure Container Registry (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">39 min · intermedio</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/manage-app-secrets-key-vault/" target="_blank" rel="noopener">Administración de secretos de aplicación con Azure Key Vault (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">74 min · intermedio</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas la diferencia entre ser Propietario y Colaborador, y por qué la identidad administrada es más segura que una contraseña en un archivo.</p>
+  
+</article>
+<article class="modulo" id="M15">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M15" data-horas="10"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M15</span><h3>Identidad: Entra ID, OAuth 2.0, OpenID Connect y MSAL</h3></div>
+    <span class="horas">10 h</span>
+    <span class="cuando" data-cuando="M15"></span>
+  </header>
+  <p class="que">Entra ID es el directorio de usuarios de Microsoft. OAuth 2.0 es el estándar para dar permiso a una aplicación sin darle tu contraseña; OpenID Connect agrega quién eres. MSAL (biblioteca de autenticación de Microsoft) es el código que hace ese intercambio en las páginas. El resultado es un token: un permiso con fecha de vencimiento.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Autenticación (quién eres) contra autorización (qué puedes)</li><li>Registro de aplicación, inquilino e identificador de cliente</li><li>Dirección de redirección y por qué debe coincidir</li><li>Token de acceso, token de identidad y vencimiento</li><li>Roles de la aplicación</li><li>Cerrar sesión no siempre invalida un token</li></ul></div>
+    <div><h4>Ejercicio</h4><p>En una guía de inicio rápido de la plataforma de identidad de Microsoft, localiza el inquilino, el identificador de la aplicación y la dirección de redirección que hay que registrar. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-vid">Video</span><div class="rec"><a href="https://www.youtube.com/watch?v=996OiexHze0" target="_blank" rel="noopener">Nate Barbettini: OAuth 2.0 and OpenID Connect (in plain English)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">1 h 2 min (2018)</span><span class="nota">Conceptos vigentes; el mejor primer paso</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/entra/identity-platform/v2-overview" target="_blank" rel="noopener">Introducción a la plataforma de identidad de Microsoft (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura corta</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://learn.microsoft.com/es-es/entra/identity-platform/v2-protocols" target="_blank" rel="noopener">Protocolos de OAuth 2.0 y OpenID Connect en la plataforma de identidad de Microsoft (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura media · intermedio</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/describe-concepts-of-security-compliance-identity/" target="_blank" rel="noopener">Introducción a los conceptos de seguridad, cumplimiento e identidad, ruta de SC-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">97 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/describe-capabilities-of-microsoft-identity-access/" target="_blank" rel="noopener">Introducción a Microsoft Entra, ruta de SC-900 (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">179 min · principiante</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas por qué falla un inicio de sesión cuando la dirección de redirección no está registrada.</p>
+  
+</article>
+<article class="modulo" id="M16">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M16" data-horas="10"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M16</span><h3>Seguridad de aplicaciones</h3></div>
+    <span class="horas">10 h</span>
+    <span class="cuando" data-cuando="M16"></span>
+  </header>
+  <p class="que">La seguridad se trata de que cada quien vea y haga sólo lo que le toca, de no guardar secretos donde otros los lean y de poder probar quién hizo qué. OWASP es una fundación que publica los riesgos más comunes de las aplicaciones web y guías para evitarlos.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Mínimo privilegio</li><li>Control de acceso roto</li><li>Secretos: nunca en el código; usar Key Vault o variables de entorno</li><li>Datos personales y su exposición</li><li>Registro de accesos y auditoría</li><li>Respaldos y su prueba</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Revisa una aplicación de práctica (o una tuya), anota cinco posibles problemas de seguridad y clasifícalos en las categorías del OWASP Top 10. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://top10.owasp.org/2025/es/" target="_blank" rel="noopener">OWASP Top 10, edición 2025</a><div class="meta"><span class="pill es">Español</span><span class="dur">Lectura media</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Cheat Sheet: Secrets Management</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lectura media · intermedio</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Clasificas un hallazgo de seguridad y propones la corrección con una fuente.</p>
+  
+</article></section><section class="fase" id="fase7"><h2>Fase 7. Ingeniería y operación</h2><p class="sub">Publicar con pruebas automáticas, probar, medir el proceso y organizar el trabajo.</p>
+<article class="modulo" id="M17">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M17" data-horas="8"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M17</span><h3>Ambientes y publicación automática</h3></div>
+    <span class="horas">8 h</span>
+    <span class="cuando" data-cuando="M17"></span>
+  </header>
+  <p class="que">Un ambiente es una copia completa del sistema para un fin: local (tu equipo), prueba y producción. La integración y entrega continuas automatizan correr las pruebas y publicar cada vez que se guarda un cambio; en GitHub se hace con GitHub Actions.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Local, prueba y producción</li><li>Flujo de trabajo, disparador, trabajo y paso</li><li>Secretos del repositorio</li><li>Aprobación antes de producción</li><li>Volver a la versión anterior</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Abre un flujo de GitHub Actions de un repositorio público (carpeta .github/workflows) y localiza qué evento lo dispara y qué pasos corre. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/github-actions-automate-tasks/" target="_blank" rel="noopener">Automatización de las tareas de desarrollo mediante Acciones de GitHub (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">56 min · principiante</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.github.com/es/actions" target="_blank" rel="noopener">Documentación de GitHub Actions</a><div class="meta"><span class="pill es">Español</span><span class="dur">Consulta</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas qué pasa desde que se guarda un cambio hasta que aparece publicado.</p>
+  
+</article>
+<article class="modulo" id="M18">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M18" data-horas="8"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M18</span><h3>Pruebas automáticas</h3></div>
+    <span class="horas">8 h</span>
+    <span class="cuando" data-cuando="M18"></span>
+  </header>
+  <p class="que">Una prueba automática es código que revisa que otro código haga lo que debe. Las unitarias prueban una pieza; las de punta a punta abren el navegador y recorren la aplicación como una persona. Playwright es la herramienta que usamos para esas últimas.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Prueba unitaria, de integración y de punta a punta</li><li>Afirmación (assert)</li><li>Prueba que falla primero</li><li>Capturas como evidencia</li><li>Pruebas que fallan a veces y por qué</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Escribe una prueba pequeña con pytest para una función tuya (por ejemplo, una que sume montos) y córrela. Creas un archivo de prueba nuevo; no tocas nada más.</p><pre><code>python -m pip install pytest
+python -m pytest -q</code></pre></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright para Python: introducción</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lectura con práctica</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://docs.pytest.org/en/stable/getting-started.html" target="_blank" rel="noopener">pytest: Get Started</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Lectura corta</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Lees la salida de una corrida de pruebas y dices qué falló y dónde.</p>
+  
+</article>
+<article class="modulo" id="M19">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M19" data-horas="12"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M19</span><h3>Registro de eventos y minería de procesos</h3></div>
+    <span class="horas">12 h</span>
+    <span class="cuando" data-cuando="M19"></span>
+  </header>
+  <p class="que">Un registro de eventos anota cada paso de un proceso: qué caso, qué actividad, quién y cuándo. La minería de procesos reconstruye con esos renglones cómo fluye realmente el trabajo y dónde se atora. OCEL 2.0 es el formato que permite que un evento toque varios objetos a la vez (pedido, pago, cliente).</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Caso, actividad, recurso y hora</li><li>Catálogo de actividades</li><li>Mapa del proceso y variantes</li><li>Tiempo de espera contra tiempo de trabajo</li><li>Centrado en casos contra centrado en objetos (OCEL 2.0)</li><li>Calidad del registro</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Descarga un registro de eventos de ejemplo (los cursos de minería de procesos traen uno) y responde: cuántos casos hay, qué actividades aparecen y cuál tarda más. Sólo lees.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/modules/intro-process-mining/" target="_blank" rel="noopener">Introducción a Power Automate Process Mining (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">39 min · principiante</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://learn.microsoft.com/es-es/training/paths/process-mining-data-wrangler/" target="_blank" rel="noopener">Minería de procesos para el data wrangler, preparación del registro de eventos (Microsoft Learn)</a><div class="meta"><span class="pill es">Español</span><span class="dur">185 min · principiante</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="http://www.ocel-standard.org/" target="_blank" rel="noopener">Estándar OCEL 2.0</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Referencia técnica · avanzado</span></div></div></li><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://processintelligence.solutions/pm4py/" target="_blank" rel="noopener">PM4Py, biblioteca de minería de procesos en Python</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">Consulta · intermedio</span></div></div></li><li><span class="tipo t-cur">Curso</span><div class="rec"><a href="https://www.coursera.org/learn/process-mining" target="_blank" rel="noopener">Process Mining: Data science in Action (Wil van der Aalst, Coursera)</a><div class="meta"><span class="pill en">Inglés</span><span class="dur">6 módulos · intermedio</span><span class="nota">No se confirmó que se pueda tomar gratis; revísalo al inscribirte</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Explicas por qué un registro que sólo guarda el último seguimiento no permite medir las esperas.</p>
+  
+</article>
+<article class="modulo" id="M20">
+  <header>
+    <label class="hecho"><input type="checkbox" data-mod="M20" data-horas="4"><span>Terminado</span></label>
+    <div class="titulo"><span class="mid">M20</span><h3>Organizar el trabajo: producto y backlog</h3></div>
+    <span class="horas">4 h</span>
+    <span class="cuando" data-cuando="M20"></span>
+  </header>
+  <p class="que">Un backlog es la lista ordenada de lo que falta construir, escrita como historias («como… quiero… para…») con criterios de aceptación. Scrum es una forma de trabajar en ciclos cortos revisando lo terminado.</p>
+  
+  <div class="dos">
+    <div><h4>Qué debes entender</h4><ul class="conceptos"><li>Historia de usuario y criterios de aceptación</li><li>Épica e incremento</li><li>Definición de terminado</li><li>Ordenar por valor y riesgo</li><li>Dividir lo que no cabe en un ciclo</li></ul></div>
+    <div><h4>Ejercicio</h4><p>Escribe una historia de usuario para una mejora que quieras en una herramienta que usas, con dos criterios de aceptación.</p></div>
+  </div>
+  <h4>Recursos</h4>
+  <ul class="recursos"><li><span class="tipo t-doc">Documentación</span><div class="rec"><a href="https://scrumguides.org/docs/scrumguide/v2020/2020-Scrum-Guide-Spanish-Latin-South-American.pdf" target="_blank" rel="noopener">La Guía Scrum, versión 2020 en español</a><div class="meta"><span class="pill es">Español</span><span class="dur">Documento corto</span><span class="nota">Traducción de la comunidad; la oficial está en inglés</span></div></div></li></ul>
+  <p class="senal"><strong>Lo dominas cuando:</strong> Escribes una historia que alguien más puede construir y probar sin preguntarte.</p>
+  
+</article></section>
+
+<h2>Certificaciones (opcionales)</h2>
+<p>El material de estudio de Microsoft Learn es gratis; los exámenes de certificación tienen costo. No hacen falta para trabajar, pero ordenan el estudio y son una prueba externa de lo aprendido.</p>
+<div class="tabla"><table><thead><tr><th>Cuándo</th><th>Certificación o su material de preparación</th></tr></thead><tbody><tr><td>Después de la fase 4</td><td><a href="https://learn.microsoft.com/es-es/credentials/certifications/power-platform-fundamentals/" target="_blank" rel="noopener">PL-900: Microsoft Power Platform Fundamentals</a></td></tr><tr><td>Después de la fase 4, con práctica</td><td><a href="https://learn.microsoft.com/es-es/credentials/certifications/data-analyst-associate/" target="_blank" rel="noopener">PL-300: Asociado Analista de Datos de Power BI</a></td></tr><tr><td>Después de la fase 6</td><td><a href="https://learn.microsoft.com/es-es/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/" target="_blank" rel="noopener">AZ-900: Microsoft Azure Fundamentals (material de preparación)</a></td></tr><tr><td>Después de la fase 6</td><td><a href="https://learn.microsoft.com/es-es/training/paths/describe-concepts-of-security-compliance-identity/" target="_blank" rel="noopener">SC-900: Fundamentos de seguridad, cumplimiento e identidad (material de preparación)</a></td></tr></tbody></table></div>
+
+<h2>Tu registro</h2>
+<p>Una nota por sesión: qué estudiaste, qué entendiste y qué duda te quedó. Cada nota y cada módulo que marcas queda guardado como un evento con fecha y hora.</p>
+<form class="registro" id="form-nota">
+  <label for="nota-modulo">Módulo</label>
+  <select id="nota-modulo"><option value="RUTA">General, sin módulo</option><option value="IA">Curso previo de inteligencia artificial</option><option value="M0">M0 · Cómo funciona una computadora</option><option value="M1">M1 · La terminal: PowerShell y Bash</option><option value="M2">M2 · Git y GitHub</option><option value="M3">M3 · Redes: direcciones, puertos, DNS y HTTP</option><option value="M4">M4 · La web: HTML, CSS y JavaScript</option><option value="M5">M5 · Interfaces de programación (API), JSON y CORS</option><option value="M6">M6 · Python</option><option value="M7">M7 · Bases de datos y SQL</option><option value="M8">M8 · Análisis de datos con pandas</option><option value="M9">M9 · Power Apps y Power Automate</option><option value="M10">M10 · Power BI y DAX</option><option value="M11">M11 · Linux básico</option><option value="M12">M12 · SSH y llaves</option><option value="M13">M13 · Docker y Docker Compose</option><option value="M14">M14 · Azure: fundamentos y los servicios que usaremos</option><option value="M15">M15 · Identidad: Entra ID, OAuth 2.0, OpenID Connect y MSAL</option><option value="M16">M16 · Seguridad de aplicaciones</option><option value="M17">M17 · Ambientes y publicación automática</option><option value="M18">M18 · Pruebas automáticas</option><option value="M19">M19 · Registro de eventos y minería de procesos</option><option value="M20">M20 · Organizar el trabajo: producto y backlog</option></select>
+  <label for="nota-texto">Nota</label>
+  <textarea id="nota-texto" maxlength="4000" placeholder="Entendí que un puerto es… · Duda: …"></textarea>
+  <button type="submit" id="nota-guardar">Guardar en el registro</button>
+</form>
+<h3 class="h-titulo">Historial</h3>
+<p class="sub" id="historial-vacio">Todavía no hay eventos. Marca un módulo o guarda una nota.</p>
+<ol class="historial" id="historial"></ol>
+<p class="sub" id="historial-mas"></p>
+<p><a id="exportar" href="/api/exportar.csv" download hidden>Descargar todos los eventos en CSV</a></p>
+
+<h2>Cómo se guarda tu avance</h2>
+<div class="caja">
+<p>Tu avance y tus notas se guardan en este navegador (su almacenamiento local): no salen de tu equipo ni los ve nadie más. Si cambias de navegador o de equipo, o borras los datos de este sitio, empiezas en cero.</p>
+</div>
+
+<footer>
+<p>Versión pública, 14 de diciembre de 2026. Recursos comprobados ese día: dirección, gratuidad, idioma y duración publicada (las duraciones de Microsoft Learn vienen de su catálogo oficial); se dejaron fuera los que no se pudieron abrir o confirmar.</p>
+</footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var VERSION_PAGINA = 'v2';
+  var PUBLICA = true;  // la versión pública no tiene servidor: guarda siempre en el navegador
+  var TITULOS = {"M0": "Cómo funciona una computadora", "M1": "La terminal: PowerShell y Bash", "M2": "Git y GitHub", "M3": "Redes: direcciones, puertos, DNS y HTTP", "M4": "La web: HTML, CSS y JavaScript", "M5": "Interfaces de programación (API), JSON y CORS", "M6": "Python", "M7": "Bases de datos y SQL", "M8": "Análisis de datos con pandas", "M9": "Power Apps y Power Automate", "M10": "Power BI y DAX", "M11": "Linux básico", "M12": "SSH y llaves", "M13": "Docker y Docker Compose", "M14": "Azure: fundamentos y los servicios que usaremos", "M15": "Identidad: Entra ID, OAuth 2.0, OpenID Connect y MSAL", "M16": "Seguridad de aplicaciones", "M17": "Ambientes y publicación automática", "M18": "Pruebas automáticas", "M19": "Registro de eventos y minería de procesos", "M20": "Organizar el trabajo: producto y backlog", "IA": "Curso AI Fluency", "RUTA": "General"};
+  var ACT = { TERMINADO: 'RUTA_MODULO_TERMINADO', REABIERTO: 'RUTA_MODULO_REABIERTO', NOTA: 'RUTA_NOTA_REGISTRADA' };
+  var NOMBRE_ACT = { RUTA_MODULO_TERMINADO: 'Terminado', RUTA_MODULO_REABIERTO: 'Reabierto', RUTA_NOTA_REGISTRADA: 'Nota' };
+  var CLAVE_LOCAL = 'ruta-aprendizaje-tecnico-v2-eventos', CLAVE_BORRADOR = 'ruta-aprendizaje-tecnico-v2-borrador';
+  var ZONA = 'America/Mexico_City', MAX_HISTORIAL = 30;
+  var casillas = Array.prototype.slice.call(document.querySelectorAll('input[data-mod]'));
+  var modulos = casillas.filter(function (c) { return !c.hasAttribute('data-previo'); });
+  var elModo = document.getElementById('modo');
+  var eventos = [], modo = 'navegador';
+
+  function fecha(iso) {
+    try { return new Date(iso).toLocaleDateString('es-MX', { timeZone: ZONA, day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (err) { return String(iso).slice(0, 10); }
+  }
+  function hora(iso) {
+    try { return new Date(iso).toLocaleTimeString('es-MX', { timeZone: ZONA, hour: '2-digit', minute: '2-digit' }); }
+    catch (err) { return ''; }
+  }
+  function fechaNegocio(d) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: ZONA }).format(d); }
+    catch (err) { return d.toISOString().slice(0, 10); }
+  }
+  function avisar(texto, tipo) { elModo.textContent = texto; elModo.className = 'modo ' + (tipo || ''); }
+  function avisarModo() {
+    if (modo === 'servidor') {
+      avisar('Guardado en tu base local · ' + eventos.length + (eventos.length === 1 ? ' evento registrado' : ' eventos registrados'), 'ok');
+    } else if (PUBLICA) {
+      avisar('Tu avance se guarda en este navegador · ' + eventos.length + (eventos.length === 1 ? ' evento registrado' : ' eventos registrados'), 'ok');
+    } else {
+      avisar('Sólo se guarda en este navegador. Para guardarlo en tu base, abre la ruta con Iniciar_ruta.cmd, en la carpeta de esta página.', 'aviso');
+    }
+  }
+
+  // Dos formas de guardar con la misma forma de evento: el servidor local (la base SQLite) o, si no está encendido, el navegador.
+  var servidor = {
+    cargar: function () {
+      return fetch('/api/eventos', { cache: 'no-store', headers: { 'Accept': 'application/json' } })
+        .then(function (r) { if (!r.ok) { throw new Error('HTTP ' + r.status); } return r.json(); })
+        .then(function (d) { if (!d || !Array.isArray(d.eventos)) { throw new Error('Respuesta inesperada'); } return d.eventos; });
+    },
+    registrar: function (ev) {
+      ev.version_pagina = VERSION_PAGINA;
+      return fetch('/api/eventos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ev) })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok || !d.evento) { throw new Error(d.error || ('el servidor respondió ' + r.status)); }
+            return d.evento;
+          });
+        }, function () { throw new Error('el servidor no responde; revisa que la ventana de Iniciar_ruta.cmd siga abierta.'); });
+    }
+  };
+  var navegador = {
+    cargar: function () {
+      try { var l = JSON.parse(localStorage.getItem(CLAVE_LOCAL) || '[]'); return Promise.resolve(Array.isArray(l) ? l : []); }
+      catch (err) { return Promise.resolve([]); }
+    },
+    registrar: function (ev) {
+      var ahora = new Date();
+      var completo = { id: eventos.length + 1, caso: ev.caso, actividad: ev.actividad, detalle: ev.detalle || '',
+        hora_utc: ahora.toISOString(), fecha_negocio: fechaNegocio(ahora), version: 'página ' + VERSION_PAGINA + ' (sólo navegador)', resultado: 'registrado' };
+      try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify(eventos.concat([completo]))); }
+      catch (err) { return Promise.reject(new Error('el navegador no dejó guardar.')); }
+      return Promise.resolve(completo);
+    }
+  };
+  var almacen = navegador;
+
+  // El estado no se guarda: se calcula con el último evento de cada módulo.
+  function estado() {
+    var e = {};
+    eventos.forEach(function (ev) {
+      if (ev.actividad === ACT.TERMINADO) { e[ev.caso] = ev.hora_utc; }
+      else if (ev.actividad === ACT.REABIERTO) { delete e[ev.caso]; }
+    });
+    return e;
+  }
+
+  function pintarHistorial() {
+    var lista = document.getElementById('historial');
+    while (lista.firstChild) { lista.removeChild(lista.firstChild); }
+    document.getElementById('historial-vacio').hidden = eventos.length > 0;
+    eventos.slice(-MAX_HISTORIAL).reverse().forEach(function (ev) {
+      var li = document.createElement('li'), cab = document.createElement('div');
+      cab.className = 'h-cab';
+      var cuando = document.createElement('span');
+      cuando.className = 'h-fecha';
+      cuando.textContent = fecha(ev.hora_utc) + ', ' + hora(ev.hora_utc);
+      var tipo = document.createElement('span');
+      tipo.className = 'h-tipo a-' + String(ev.actividad || '').toLowerCase();
+      tipo.textContent = NOMBRE_ACT[ev.actividad] || ev.actividad;
+      cab.appendChild(cuando);
+      cab.appendChild(tipo);
+      if (ev.caso && ev.caso !== 'RUTA') {
+        var a = document.createElement('a');
+        a.className = 'h-caso';
+        a.href = '#' + encodeURIComponent(ev.caso);
+        a.textContent = ev.caso + (TITULOS[ev.caso] ? ' · ' + TITULOS[ev.caso] : '');
+        cab.appendChild(a);
+      }
+      li.appendChild(cab);
+      if (ev.actividad === ACT.NOTA && ev.detalle) {
+        var p = document.createElement('p');
+        p.className = 'h-texto';
+        p.textContent = ev.detalle;
+        li.appendChild(p);
+      }
+      lista.appendChild(li);
+    });
+    document.getElementById('historial-mas').textContent = eventos.length > MAX_HISTORIAL
+      ? 'Se muestran los últimos ' + MAX_HISTORIAL + ' de ' + eventos.length + ' eventos; el CSV trae todos.' : '';
+  }
+
+  function pintar() {
+    var e = estado(), hechos = 0, horas = 0, horasTot = 0;
+    casillas.forEach(function (c) {
+      var id = c.getAttribute('data-mod'), h = +c.getAttribute('data-horas') || 0, ok = !!e[id];
+      c.checked = ok;
+      var caja = document.getElementById(id);
+      if (caja) { caja.classList.toggle('ok', ok); }
+      var chip = document.querySelector('[data-chip="' + id + '"]');
+      if (chip) { chip.classList.toggle('ok', ok); }
+      var cuando = document.querySelector('[data-cuando="' + id + '"]');
+      if (cuando) { cuando.textContent = ok ? 'el ' + fecha(e[id]) : ''; }
+      if (!c.hasAttribute('data-previo')) { horasTot += h; if (ok) { hechos++; horas += h; } }
+    });
+    document.getElementById('avance-texto').textContent = 'Avance: ' + hechos + ' de ' + modulos.length + ' módulos (' + horas + ' de ' + horasTot + ' horas)';
+    document.getElementById('avance-barra').style.width = (horasTot ? (100 * horas / horasTot) : 0) + '%';
+    pintarHistorial();
+  }
+
+  function recargar() {
+    return almacen.cargar().then(function (l) { eventos = l; pintar(); });
+  }
+
+  casillas.forEach(function (c) {
+    c.addEventListener('change', function () {
+      var id = c.getAttribute('data-mod'), marcado = c.checked;
+      c.disabled = true;
+      almacen.registrar({ caso: id, actividad: marcado ? ACT.TERMINADO : ACT.REABIERTO,
+                          detalle: (marcado ? 'Terminado: ' : 'Reabierto: ') + id + ' · ' + (TITULOS[id] || '') })
+        .then(function (ev) { eventos.push(ev); pintar(); avisarModo(); })
+        .catch(function (err) { c.checked = !marcado; avisar('No se guardó: ' + err.message, 'error'); return recargar().catch(function () {}); })
+        .then(function () { c.disabled = false; });
+    });
+  });
+
+  var form = document.getElementById('form-nota'), texto = document.getElementById('nota-texto');
+  var selector = document.getElementById('nota-modulo'), boton = document.getElementById('nota-guardar');
+  try { texto.value = localStorage.getItem(CLAVE_BORRADOR) || ''; } catch (err) {}
+  texto.addEventListener('input', function () { try { localStorage.setItem(CLAVE_BORRADOR, texto.value); } catch (err) {} });
+  form.addEventListener('submit', function (evt) {
+    evt.preventDefault();
+    var t = texto.value.trim();
+    if (!t) { avisar('Escribe la nota antes de guardarla.', 'error'); texto.focus(); return; }
+    boton.disabled = true;
+    almacen.registrar({ caso: selector.value || 'RUTA', actividad: ACT.NOTA, detalle: t })
+      .then(function (ev) {
+        eventos.push(ev);
+        texto.value = '';
+        try { localStorage.removeItem(CLAVE_BORRADOR); } catch (err) {}
+        pintar();
+        avisarModo();
+      })
+      .catch(function (err) { avisar('No se guardó la nota: ' + err.message, 'error'); })
+      .then(function () { boton.disabled = false; });
+  });
+
+  var intento = (!PUBLICA && /^https?:$/.test(location.protocol))
+    ? servidor.cargar().then(function (l) { modo = 'servidor'; almacen = servidor; return l; })
+    : Promise.reject(new Error('abierta como archivo'));
+  intento
+    .catch(function () { modo = 'navegador'; almacen = navegador; return navegador.cargar(); })
+    .then(function (l) {
+      eventos = l;
+      document.getElementById('exportar').hidden = modo !== 'servidor';
+      pintar();
+      avisarModo();
+    });
+})();
+</script>
+</body>
+</html>
